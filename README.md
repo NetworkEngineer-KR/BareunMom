@@ -60,22 +60,22 @@
 # 🏗 구조
 
 ```mermaid
-flowchart LR
-  subgraph APP["Android 앱"]
-    MA["MainActivity.java<br/>WebView, 공유, 인쇄, 백업, 진동"]
-    UI["app.js<br/>화면, 저장, 타이머"]
-    CO["coach.js<br/>문장 해석, 추천, 스케줄"]
-    F3["fig3d.js<br/>WebGL 3D 엔진"]
-    DB[("근육, 운동, 질환, 검사<br/>데이터")]
-    MA --> UI
-    UI --> CO
-    UI --> F3
-    CO --> DB
-    UI --> DB
-  end
+flowchart TB
   subgraph TOOLS["tools (Python, C)"]
     AT["atlas<br/>해부 도판 렌더링"]
     HU["human<br/>3D 사람, 얼굴, 근육 자리"]
+  end
+  subgraph APP["Android 앱"]
+    MA["MainActivity.java<br/>WebView, 공유, 인쇄, 백업, 진동"]
+    UI["app.js<br/>화면, 저장, 타이머"]
+    F3["fig3d.js<br/>WebGL 3D 엔진"]
+    CO["coach.js<br/>문장 해석, 추천, 스케줄"]
+    DB[("근육, 운동, 질환, 검사 데이터")]
+    MA --> UI
+    UI --> DB
+    UI --> CO
+    UI --> F3
+    CO --> DB
   end
   AT -->|도판 4장| UI
   HU -->|형상, 텍스처| F3
