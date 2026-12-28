@@ -1,0 +1,9 @@
+* text=auto
+*.bat text eol=crlf
+gradlew text eol=lf
+
+# 언어 통계: 손으로 쓴 화면 코드는 세고, 자동으로 만든 자료는 뺀다
+app/src/main/assets/www/*.js linguist-generated=false linguist-vendored=false linguist-detectable
+app/src/main/assets/www/figdata.js linguist-generated=true
+app/src/main/assets/www/plates.js linguist-generated=true
+store/*.html linguist-documentation
